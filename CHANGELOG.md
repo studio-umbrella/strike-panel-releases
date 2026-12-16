@@ -14,6 +14,21 @@
 
 ---
 
+## [0.4.1] - 2026-12-17
+
+### Fixed
+- **Загрузка обновления через системный `curl.exe` (Schannel TLS):** rustls из `ureq`
+  на некоторых Windows 10 не проходит TLS-handshake с `github.com`
+  (`tls connection init failed: unexpected end of file`), хотя `raw.githubusercontent.com`
+  и `api.github.com` работают. Скачивание exe и фолбэк GitHub API переведены на
+  `curl.exe -L --fail --ssl-no-revoke` (есть в Windows 10 1803+), проверка SHA-256
+  остаётся в Rust.
+- Добавлен журнал обновлений `%TEMP%\UmbrellaStrikePanel\update.log` (этапы
+  `apply_update`, ошибки, контрольная сумма) — упрощает диагностику на учебных ПК.
+- Версия в футере — `v0.4.1`.
+
+---
+
 ## [0.4.0] - 2026-12-17
 
 ### Added
