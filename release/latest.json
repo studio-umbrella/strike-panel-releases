@@ -1,8 +1,8 @@
 {
-  "version": "0.4.1",
-  "downloadUrl": "https://github.com/studio-umbrella/strike-panel-releases/releases/download/v0.4.1/Strike-Panel.exe",
-  "sha256": "a8ea46d01e150c949bff036e1c8b859e86f5f7d1f1c7da29b48675bc8cf37af7",
+  "version": "0.4.2",
+  "downloadUrl": "https://github.com/studio-umbrella/strike-panel-releases/releases/download/v0.4.2/Strike-Panel.exe",
+  "sha256": "8ad7095fa4c657e32f4e6e195ac2d8b5df5daf7ea618bc3d81b9d097c6a9cebf",
   "asset": "Strike-Panel.exe",
-  "notes": "Strike Panel v0.4.1 — автосборка ветки release (13977a4994e3dbd9fcd0ffc0aff18a23f1ce780f)",
-  "htmlUrl": "https://github.com/studio-umbrella/strike-panel-releases/releases/tag/v0.4.1"
+  "notes": "Strike Panel v0.4.2 — автосборка ветки release (fb4f666c25c3c7f488eeb12ddc0e8499364ebc7b)",
+  "htmlUrl": "https://github.com/studio-umbrella/strike-panel-releases/releases/tag/v0.4.2"
 }

@@ -12,7 +12,7 @@
 | | |
 |---|---|
 | **Зона** | Образование |
-| **Статус** | 🟡 В разработке · `v0.4.1` · [CHANGELOG.md](./CHANGELOG.md) |
+| **Статус** | 🟡 В разработке · `v0.4.2` · [CHANGELOG.md](./CHANGELOG.md) |
 | **Адрес** | — (локальный виджет; данные с [strike.umbrella.su](https://strike.umbrella.su), релизы — [strike-panel-releases](https://github.com/studio-umbrella/strike-panel-releases/releases/latest)) |
 | **Стек** | Tauri v2 · Rust (Win32 / DWM) · WebView2 · HTML/CSS/JS без сборщика |
 | **Вход** | — (публичное расписание Strike, без логина) |
@@ -127,12 +127,13 @@ GitHub Releases, а не Console).
 | Назначение | Запрос |
 |---|---|
 | Статус продуктов | `GET https://console.umbrella.su/api/v1/public/status` → `products[].icon_url` (для Strike: `/api/v1/public/logos/strike?v=<hash>`) |
-| Логотип продукта | `GET https://console.umbrella.su/api/v1/public/logos/{slug}?v=<hash>` → `image/webp` 256×256, `Cache-Control: public, max-age=31536000, immutable`, `ETag: "<hash>"` |
+| Логотип продукта | `GET https://console.umbrella.su/api/v1/public/logos/{slug}?v=<hash>` → изображение (Console отдаёт `image/png`, `image/webp` или `image/jpeg` в зависимости от загруженного файла), `Cache-Control: public, max-age=31536000, immutable`, `ETag: "<hash>"` |
 
 Реализация в Rust (`get_product_logo`): берёт `icon_url` для `slug = strike` из
 `/api/v1/public/status` (фолбэк — прямой `/api/v1/public/logos/strike`), скачивает
-WebP, проверяет `Content-Type` и сигнатуру `RIFF....WEBP`, ограничивает размер
-512 КБ и отдаёт во фронтенд как `data:image/webp;base64,…` с кэшем в памяти на 6 ч.
+файл, проверяет `Content-Type: image/*`, определяет реальный формат по magic-байтам
+(PNG / WebP / JPEG), ограничивает размер 2 МБ и отдаёт во фронтенд как
+`data:image/…;base64,…` с кэшем в памяти на 6 ч.
 Пока логотип грузится или если Console недоступна, в шапке показывается нативный
 **Umbrella BrandMark**.
 
